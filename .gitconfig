@@ -132,3 +132,5 @@
 	ui = auto
 [tag]
 	sort = -version:refname
+[user]
+	email = 470581+jimray@users.noreply.github.com

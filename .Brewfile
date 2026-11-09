@@ -60,7 +60,6 @@ cask "obsidian"
 cask "raycast"
 cask "safari-technology-preview"
 cask "utm"
-cask "visual-studio-code"
 cask "vlc"
 
 # fonts!
