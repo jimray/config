@@ -82,13 +82,22 @@ lua << EOF
 -- VimEnter callback is what makes ours win.
 vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
+    -- Under Rex (no $TMUX, but $REX_BLOCK set), vim-tmux-navigator only runs
+    -- `wincmd` and never hands off at vim's edge. Do the hand-off ourselves:
+    -- ~/.config/rex/init.lua defines `pane_edge`, which moves Rex's focus.
+    local in_rex = vim.env.TMUX == nil and vim.env.REX_BLOCK ~= nil
+    local rex_direction = { h = "left", j = "down", k = "up", l = "right" }
+
     local function tmux_navigate(direction)
       local plug_direction = ({ h = "Left", j = "Down", k = "Up", l = "Right" })[direction]
       for _ = 1, 4 do
         local before = vim.fn.winnr()
         vim.cmd("TmuxNavigate" .. plug_direction)
         if vim.fn.winnr() == before then
-          return -- forwarded to tmux, or genuinely nowhere left to go
+          if in_rex then
+            vim.fn.jobstart({ "rex", "do", "pane_edge", "direction=" .. rex_direction[direction] })
+          end
+          return -- forwarded to tmux/Rex, or genuinely nowhere left to go
         end
         if vim.bo.filetype ~= "no-neck-pain" then
           return -- landed on real content -- ordinary, successful navigation
