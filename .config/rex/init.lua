@@ -8,6 +8,7 @@ rex.bind("ctrl+d>-", "pane.split", { direction = "down" })       -- ~/.tmux.conf
 rex.bind("ctrl+d>c", "client.tab.new")                           -- ~/.tmux.conf:119
 rex.bind("ctrl+d>s", "session.switch")                           -- ~/.tmux.conf:123
 rex.bind("ctrl+d>shift+r", "client.config.reload")               -- ~/.tmux.conf:129
+rex.bind("ctrl+d>[", "pane.copy_mode.enter")                     -- tmux default: prefix [ = copy-mode
 
 -- tmux defaults (not in ~/.tmux.conf): prefix M-arrow = resize-pane by 5,
 -- repeatable. Rex has no timed repeat, so ctrl+d>alt+arrow resizes once and
