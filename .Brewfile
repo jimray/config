@@ -55,12 +55,14 @@ cask "claude"
 cask "contexts"     # better window switching contexts.co
 cask "handbrake-app"
 cask "iterm2"
+cask "launchbar"
 cask "nova"
 cask "obsidian"
-cask "raycast"
+cask "rex-app"      # might just replace iTerm + tmux
 cask "safari-technology-preview"
 cask "utm"
 cask "vlc"
+cask "chest"
 
 # fonts!
 cask "font-sauce-code-pro-nerd-font"
