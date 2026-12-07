@@ -55,11 +55,11 @@ cask "claude"
 cask "contexts"     # better window switching contexts.co
 cask "handbrake-app"
 cask "iterm2"
-cask "launchbar"
 cask "nova"
 cask "obsidian"
 cask "rex-app"      # might just replace iTerm + tmux
 cask "safari-technology-preview"
+cask "tinycast"
 cask "utm"
 cask "vlc"
 cask "chest"
